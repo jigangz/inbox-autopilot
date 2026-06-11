@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Inbox Autopilot 📡
 
-## Getting Started
+**Live demo:** every incoming email classified, answered with a draft, logged to a CRM, and escalated when urgent — in seconds, before you've read it.
 
-First, run the development server:
+> The demo inbox is **real**. Send it an email from your own address and watch it get processed live on the page: classified, key fields extracted, a reply drafted in the owner's voice, a CRM row added, and — if it's urgent — an owner alert fired.
+
+## What it shows
+
+| Step | What happens |
+|---|---|
+| 📥 Received | Real email lands via IMAP (or inject a built-in sample) |
+| 🧠 Classified | `inquiry / complaint / booking / spam / other` + urgency + confidence |
+| 🔎 Extracted | name, email, phone, service, budget, timeline — only what's literally there |
+| ✍️ Drafted | Reply written in the business owner's voice, waiting for human approval |
+| 📇 Logged | Lead row appears in the CRM table automatically; spam is silently filtered |
+| 🔔 Alerted | High-urgency real customers ping the owner (SMS/Slack — simulated in the demo) |
+
+The page is two-sided on purpose: the left is what happens to the mail, the right is **what the business owner actually receives**. That second panel is what clients are buying.
+
+## Stack
+
+- **Next.js** (App Router, TypeScript, Tailwind v4)
+- **Groq — Llama 3.3 70B** for triage: single JSON-schema-validated call (classify + extract + draft)
+- **IMAP live ingestion** ([imapflow](https://github.com/postalsys/imapflow) + mailparser) — polls a Gmail plus-alias, read-only
+- **Guardrails:** email bodies treated as untrusted data (prompt-injection hardened), schema clamped server-side, rate-limited, drafts are **never auto-sent** — human-in-the-loop by design
+
+## Run it yourself
 
 ```bash
+npm install
+cp .env.example .env.local   # fill in your keys
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Gmail plus-addressing means mail to `you+autopilot@gmail.com` lands in your normal inbox; the demo only ever reads messages addressed **to that alias**, and never marks anything as read. Use a [Gmail App Password](https://myaccount.google.com/apppasswords), not your real password.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production shape
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This demo compresses a pattern I build for clients: inbound channel (Gmail/Outlook/webform) → LLM triage → your systems (HubSpot, Notion, Sheets, Slack, SMS) — as an n8n/Make workflow or a small API service, with human approval on every outbound send.
 
-## Learn More
+**Want this on your inbox?** → zjg0907008@gmail.com
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Built by [Harry Zhou](https://github.com/jigangz) · Vancouver, BC. More live demos: [Ask Your Docs](https://github.com/jigangz/ask-your-docs) — document Q&A with citations that refuses to guess.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*Northshore Plumbing & Heating is a fictional business invented for this demo.*

@@ -1,65 +1,165 @@
-import Image from "next/image";
+import Autopilot from "@/components/Autopilot";
+
+const DEMO_ADDRESS =
+  process.env.NEXT_PUBLIC_DEMO_ADDRESS ?? "demo-inbox@example.com";
+
+const PIPELINE = [
+  ["📥", "Email arrives"],
+  ["🧠", "Classified + urgency"],
+  ["🔎", "Fields extracted"],
+  ["✍️", "Reply drafted"],
+  ["📇", "CRM + 🔔 alert"],
+] as const;
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <div className="flex flex-1 flex-col">
+      {/* top bar */}
+      <nav className="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 py-5 sm:px-6">
+        <span className="font-mono text-sm font-bold tracking-[0.22em] text-ink">
+          INBOX<span className="text-radar">AUTOPILOT</span>
+        </span>
+        <span className="ml-auto hidden items-center gap-2 font-mono text-[10px] tracking-wider text-dim sm:flex">
+          <span className="led inline-block size-1.5 rounded-full bg-radar text-radar" />
+          TRIAGE ENGINE ONLINE
+        </span>
+        <a
+          href="https://github.com/jigangz/inbox-autopilot"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-lg border border-line px-3 py-1.5 font-mono text-[11px] text-dim transition hover:border-radar/50 hover:text-radar"
+        >
+          GITHUB ↗
+        </a>
+      </nav>
+
+      {/* hero */}
+      <header className="mx-auto w-full max-w-6xl px-4 pt-12 pb-14 sm:px-6 sm:pt-20">
+        <p className="inline-flex items-center gap-2 rounded-full border border-radar/30 bg-radar/5 px-3 py-1 font-mono text-[10px] tracking-[0.18em] text-radar">
+          <span className="led inline-block size-1.5 rounded-full bg-radar text-radar" />
+          LIVE DEMO — AI EMAIL OPERATIONS
+        </p>
+        <h1
+          className="mt-6 max-w-3xl text-5xl leading-[1.04] font-semibold text-ink sm:text-7xl"
+          style={{ fontFamily: "var(--font-clash)" }}
+        >
+          Your inbox,
+          <br />
+          on <span className="text-radar">autopilot</span>.
+        </h1>
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-dim sm:text-lg">
+          Every incoming email gets classified, answered with a draft in your
+          voice, logged to your CRM, and escalated to your phone when it&apos;s
+          urgent — in seconds, before you&apos;ve even read it.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            href="#demo"
+            className="rounded-xl bg-radar px-5 py-3 text-sm font-semibold text-night transition hover:brightness-110"
+          >
+            Try the live demo ↓
+          </a>
+          <a
+            href="#live"
+            className="rounded-xl border border-line px-5 py-3 text-sm font-medium text-ink transition hover:border-radar/50 hover:text-radar"
+          >
+            Send it a real email
+          </a>
+        </div>
+
+        {/* instrument strip */}
+        <dl className="mt-12 grid max-w-2xl grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+          {[
+            ["< 10 s", "from received to reply drafted"],
+            ["21×", "more likely to win a lead answering in 5 min"],
+            ["0", "emails slip through unread"],
+          ].map(([big, small]) => (
+            <div key={small} className="bg-panel px-5 py-4">
+              <dt className="sr-only">{small}</dt>
+              <dd
+                className="text-2xl font-semibold text-radar"
+                style={{ fontFamily: "var(--font-clash)" }}
+              >
+                {big}
+              </dd>
+              <dd className="mt-1 text-xs leading-relaxed text-dim">{small}</dd>
+            </div>
+          ))}
+        </dl>
+      </header>
+
+      {/* pipeline strip */}
+      <div className="mx-auto mb-10 w-full max-w-6xl px-4 sm:px-6">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-2 rounded-xl border border-line bg-panel/60 px-4 py-3 font-mono text-[11px] text-dim">
+          {PIPELINE.map(([icon, label], i) => (
+            <span key={label} className="flex items-center gap-2">
+              <span>
+                {icon} {label}
+              </span>
+              {i < PIPELINE.length - 1 && (
+                <span className="text-radar/60">→</span>
+              )}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <main className="pb-20">
+        <Autopilot demoAddress={DEMO_ADDRESS} />
+      </main>
+
+      {/* CTA footer */}
+      <footer className="border-t border-line bg-panel/40">
+        <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+          <h2
+            className="max-w-xl text-3xl font-semibold text-ink sm:text-4xl"
+            style={{ fontFamily: "var(--font-clash)" }}
+          >
+            Want this on <span className="text-radar">your</span> inbox?
+          </h2>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-dim sm:text-base">
+            This demo runs on a real Gmail inbox over IMAP. The same pipeline
+            plugs into Outlook, HubSpot, Notion, Google Sheets, Slack or SMS —
+            as an n8n workflow or a small custom API. Your tone, your rules,
+            human approval on every send.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="mailto:zjg0907008@gmail.com?subject=Inbox%20Autopilot%20for%20my%20business"
+              className="rounded-xl bg-radar px-5 py-3 text-sm font-semibold text-night transition hover:brightness-110"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
+              Get this built → zjg0907008@gmail.com
+            </a>
             <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="https://github.com/jigangz/inbox-autopilot"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-line px-5 py-3 text-sm font-medium text-ink transition hover:border-radar/50 hover:text-radar"
             >
-              Learning
+              Source on GitHub
+            </a>
+          </div>
+          <p className="mt-10 text-xs leading-relaxed text-dim">
+            Built by <span className="text-ink">Harry Zhou</span> — full-stack
+            &amp; ML engineer, Vancouver. More live demos:{" "}
+            <a
+              href="https://github.com/jigangz/ask-your-docs"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-radar underline decoration-radar/40 underline-offset-2 hover:decoration-radar"
+            >
+              Ask Your Docs
             </a>{" "}
-            center.
+            (document Q&amp;A with citations).
+          </p>
+          <p className="mt-3 font-mono text-[10px] leading-relaxed text-dim/70">
+            Next.js 15 · Groq Llama 3.3 70B · schema-validated triage ·
+            live IMAP ingestion · prompt-injection hardened · human-in-the-loop
+            drafts (never auto-sends) · Northshore Plumbing is fictional
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </footer>
     </div>
   );
 }
