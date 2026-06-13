@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" role="img" font-family="-apple-system, system-ui, 'Segoe UI', sans-serif">
+  <title>Inbox Autopilot n8n workflow canvas</title>
+  <desc>Gmail trigger to AI triage, branching to a CRM row, a never-sent Gmail draft, and a Slack alert, with an error review queue as a safety net.</desc>
+
+  <rect width="1600" height="720" fill="#1a1a24"/>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="#262635"/>
+    </pattern>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L7 3 L0 6 Z" fill="#5a5a72"/>
+    </marker>
+    <marker id="arrowErr" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L7 3 L0 6 Z" fill="#c2554f"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="720" fill="url(#dots)"/>
+
+  <!-- title -->
+  <text x="34" y="48" fill="#f2f1ea" font-size="22" font-weight="700">Inbox Autopilot</text>
+  <text x="214" y="48" fill="#9097a8" font-size="14">— email triage workflow</text>
+  <g transform="translate(34,60)">
+    <rect width="80" height="20" rx="5" fill="#2b2b3d" stroke="#3a3a50"/>
+    <circle cx="14" cy="10" r="4" fill="#ff6d4d"/>
+    <text x="26" y="14" fill="#c7cad6" font-size="11" font-weight="600">n8n flow</text>
+  </g>
+
+  <!-- ===== zone frames ===== -->
+  <g>
+    <rect x="18" y="108" width="760" height="244" rx="14" fill="#4a82d418" stroke="#4a82d4" stroke-width="1.5"/>
+    <text x="38" y="132" fill="#8fb8f2" font-size="13" font-weight="700">① INGEST &amp; DEDUPE</text>
+    <text x="208" y="132" fill="#7d859b" font-size="11">idempotent — one record per message-id</text>
+  </g>
+  <g>
+    <rect x="800" y="108" width="400" height="132" rx="14" fill="#f5a62318" stroke="#f5a623" stroke-width="1.5"/>
+    <text x="820" y="132" fill="#f7b84e" font-size="13" font-weight="700">② AI TRIAGE</text>
+    <text x="942" y="132" fill="#7d859b" font-size="11">same engine as the app</text>
+  </g>
+  <g>
+    <rect x="1200" y="108" width="384" height="444" rx="14" fill="#bd7bf018" stroke="#bd7bf0" stroke-width="1.5"/>
+    <text x="1220" y="132" fill="#cd9bf4" font-size="13" font-weight="700">③ ROUTE</text>
+    <text x="1304" y="132" fill="#7d859b" font-size="11">CRM · draft · alert</text>
+  </g>
+  <g>
+    <rect x="784" y="598" width="656" height="104" rx="14" fill="#e8595918" stroke="#e85959" stroke-width="1.5"/>
+    <text x="804" y="622" fill="#f07a7a" font-size="13" font-weight="700">④ NO SILENT FAILURE</text>
+    <text x="980" y="622" fill="#7d859b" font-size="11">errors → review queue + ping</text>
+  </g>
+
+  <!-- ===== connections (under nodes) ===== -->
+  <g fill="none" stroke="#5a5a72" stroke-width="2">
+    <path d="M188 175 H232" marker-end="url(#arrow)"/>
+    <path d="M376 175 H420" marker-end="url(#arrow)"/>
+    <path d="M564 175 H604" marker-end="url(#arrow)"/>
+    <path d="M752 175 H852" marker-end="url(#arrow)"/>
+    <path d="M1000 175 H1040" marker-end="url(#arrow)"/>
+    <path d="M1188 175 H1226" marker-end="url(#arrow)"/>
+    <path d="M1300 200 V300" marker-end="url(#arrow)"/>
+    <path d="M1300 350 V392" marker-end="url(#arrow)"/>
+    <path d="M1300 442 V484" marker-end="url(#arrow)"/>
+    <path d="M678 200 V275" marker-end="url(#arrow)"/>
+    <path d="M1374 175 H1410" marker-end="url(#arrow)"/>
+    <path d="M1374 509 H1410" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="none" stroke="#c2554f" stroke-width="2" stroke-dasharray="5 4">
+    <path d="M926 200 C926 400 885 470 885 635" marker-end="url(#arrowErr)"/>
+    <path d="M1114 200 C1114 500 980 660 962 660" marker-end="url(#arrowErr)"/>
+  </g>
+  <g fill="none" stroke="#c2554f" stroke-width="2">
+    <path d="M960 660 H1012" marker-end="url(#arrowErr)"/>
+    <path d="M1160 660 H1300" marker-end="url(#arrowErr)"/>
+  </g>
+
+  <!-- branch labels -->
+  <g font-size="10.5" font-weight="600">
+    <text x="758" y="167" fill="#6fcf97">true</text>
+    <text x="646" y="250" fill="#9097a8">false</text>
+    <text x="1380" y="167" fill="#9097a8">spam</text>
+    <text x="1308" y="262" fill="#9097a8">not spam</text>
+    <text x="1380" y="501" fill="#6fcf97">alert</text>
+  </g>
+
+  <!-- ===== nodes ===== -->
+  <g transform="translate(40,150)">
+    <rect width="148" height="50" rx="9" fill="#2a2a3b" stroke="#3c3c52"/>
+    <rect width="6" height="50" rx="3" fill="#ea4335"/>
+    <circle cx="26" cy="25" r="11" fill="#ea433522" stroke="#ea4335"/>
+    <text x="26" y="29" text-anchor="middle" font-size="11">✉</text>
+    <text x="46" y="22" fill="#eceadf" font-size="12.5" font-weight="600">Gmail</text>
+    <text x="46" y="38" fill="#7d859b" font-size="10">trigger · 1/min</text>
+  </g>
+  <g transform="translate(232,150)">
+    <rect width="144" height="50" rx="9" fill="#2a2a3b" stroke="#3c3c52"/>
+    <rect width="6" height="50" rx="3" fill="#5b8cff"/>
+    <circle cx="26" cy="25" r="11" fill="#5b8cff22" stroke="#5b8cff"/>
+    <text x="26" y="29" text-anchor="middle" font-size="13" fill="#5b8cff">≡</text>
+    <text x="46" y="22" fill="#eceadf" font-size="12.5" font-weight="600">Normalize</text>
+    <text x="46" y="38" fill="#7d859b" font-size="10">+ run_id</text>
+  </g>
+  <g transform="translate(420,150)">
+    <rect width="144" height="50" rx="9" fill="#2a2a3b" stroke="#3c3c52"/>
+    <rect width="6" height="50" rx="3" fill="#18a957"/>
+    <circle cx="26" cy="25" r="11" fill="#18a95722" stroke="#18a957"/>
+    <text x="26" y="29" text-anchor="middle" font-size="10">⌕</text>
+    <text x="46" y="22" fill="#eceadf" font-size="12.5" font-weight="600">Dedup</text>
+    <text x="46" y="38" fill="#7d859b" font-size="10">Sheets lookup</text>
+  </g>
+  <g transform="translate(604,150)">
+    <rect width="148" height="50" rx="9" fill="#2a2a3b" stroke="#3c3c52"/>
+    <rect width="6" height="50" rx="3" fill="#f6a821"/>
+    <circle cx="26" cy="25" r="11" fill="#f6a82122" stroke="#f6a821"/>
+    <text x="26" y="30" text-anchor="middle" font-size="14" fill="#f6a821">⑂</text>
+    <text x="46" y="22" fill="#eceadf" font-size="12" font-weight="600">New message?</text>
+    <text x="46" y="38" fill="#7d859b" font-size="10">IF</text>
+  </g>
+  <g transform="translate(852,150)">
+    <rect width="148" height="50" rx="9" fill="#2a2a3b" stroke="#3c3c52"/>
+    <rect width="6" height="50" rx="3" fill="#7b5cff"/>
+    <circle cx="26" cy="25" r="11" fill="#7b5cff22" stroke="#7b5cff"/>
+    <text x="26" y="30" text-anchor="middle" font-size="13" fill="#7b5cff">✦</text>
+    <text x="46" y="22" fill="#eceadf" font-size="12.5" font-weight="600">Groq triage</text>
+    <text x="46" y="38" fill="#7d859b" font-size="10">HTTP · retry ×3</text>
+  </g>
+  <g transform="translate(1040,150)">
+    <rect width="148" height="50" rx="9" fill="#2a2a3b" stroke="#3c3c52"/>
+    <rect width="6" height="50" rx="3" fill="#8a8fa3"/>
+    <circle cx="26" cy="25" r="11" fill="#8a8fa322" stroke="#8a8fa3"/>
+    <text x="26" y="29" text-anchor="middle" font-size="11" fill="#b9bdcb">{ }</text>
+    <text x="46" y="22" fill="#eceadf" font-size="12.5" font-weight="600">Validate</text>
+    <text x="46" y="38" fill="#7d859b" font-size="10">Code · rules</text>
+  </g>
+  <g transform="translate(1226,150)">
+    <rect width="148" height="50" rx="9" fill="#2a2a3b" stroke="#3c3c52"/>
+    <rect width="6" height="50" rx="3" fill="#f6a821"/>
+    <circle cx="26" cy="25" r="11" fill="#f6a82122" stroke="#f6a821"/>
+    <text x="26" y="30" text-anchor="middle" font-size="14" fill="#f6a821">⑂</text>
+    <text x="46" y="22" fill="#eceadf" font-size="12.5" font-weight="600">Spam?</text>
+    <text x="46" y="38" fill="#7d859b" font-size="10">IF</text>
+  </g>
+  <g transform="translate(1410,150)">
+    <rect width="148" height="50" rx="9" fill="#23232f" stroke="#3c3c52"/>
+    <rect width="6" height="50" rx="3" fill="#18a957"/>
+    <circle cx="26" cy="25" r="11" fill="#18a95722" stroke="#18a957"/>
+    <text x="26" y="29" text-anchor="middle" font-size="11">⊘</text>
+    <text x="46" y="22" fill="#b9bdcb" font-size="12" font-weight="600">Log spam</text>
+    <text x="46" y="38" fill="#7d859b" font-size="10">drop &amp; stop</text>
+  </g>
+  <g transform="translate(1226,300)">
+    <rect width="148" height="50" rx="9" fill="#2a2a3b" stroke="#3c3c52"/>
+    <rect width="6" height="50" rx="3" fill="#18a957"/>
+    <circle cx="26" cy="25" r="11" fill="#18a95722" stroke="#18a957"/>
+    <text x="26" y="29" text-anchor="middle" font-size="10">▦</text>
+    <text x="46" y="22" fill="#eceadf" font-size="12.5" font-weight="600">CRM row</text>
+    <text x="46" y="38" fill="#7d859b" font-size="10">needs_review</text>
+  </g>
+  <g transform="translate(1226,392)">
+    <rect width="148" height="50" rx="9" fill="#2a2a3b" stroke="#3c3c52"/>
+    <rect width="6" height="50" rx="3" fill="#ea4335"/>
+    <circle cx="26" cy="25" r="11" fill="#ea433522" stroke="#ea4335"/>
+    <text x="26" y="29" text-anchor="middle" font-size="11">✎</text>
+    <text x="46" y="20" fill="#eceadf" font-size="12.5" font-weight="600">Gmail draft</text>
+    <text x="46" y="37" fill="#f0a36a" font-size="9.5" font-weight="700">never sends</text>
+  </g>
+  <g transform="translate(1226,484)">
+    <rect width="148" height="50" rx="9" fill="#2a2a3b" stroke="#3c3c52"/>
+    <rect width="6" height="50" rx="3" fill="#f6a821"/>
+    <circle cx="26" cy="25" r="11" fill="#f6a82122" stroke="#f6a821"/>
+    <text x="26" y="30" text-anchor="middle" font-size="14" fill="#f6a821">⑂</text>
+    <text x="46" y="22" fill="#eceadf" font-size="12" font-weight="600">Urgent + real?</text>
+    <text x="46" y="38" fill="#7d859b" font-size="10">IF</text>
+  </g>
+  <g transform="translate(1410,484)">
+    <rect width="120" height="50" rx="9" fill="#2a2a3b" stroke="#3c3c52"/>
+    <rect width="6" height="50" rx="3" fill="#36c5f0"/>
+    <circle cx="26" cy="25" r="11" fill="#36c5f022" stroke="#36c5f0"/>
+    <text x="26" y="29" text-anchor="middle" font-size="11">◈</text>
+    <text x="44" y="22" fill="#eceadf" font-size="11.5" font-weight="600">Slack</text>
+    <text x="44" y="38" fill="#7d859b" font-size="10">alert owner</text>
+  </g>
+  <g transform="translate(604,275)">
+    <rect width="148" height="50" rx="9" fill="#23232f" stroke="#3c3c52"/>
+    <rect width="6" height="50" rx="3" fill="#6b7280"/>
+    <circle cx="26" cy="25" r="11" fill="#6b728022" stroke="#6b7280"/>
+    <text x="26" y="29" text-anchor="middle" font-size="11">⊘</text>
+    <text x="46" y="22" fill="#b9bdcb" font-size="12" font-weight="600">Skip duplicate</text>
+    <text x="46" y="38" fill="#7d859b" font-size="10">no-op</text>
+  </g>
+
+  <!-- safety nodes -->
+  <g transform="translate(810,635)">
+    <rect width="150" height="50" rx="9" fill="#2a2330" stroke="#5a3a3f"/>
+    <rect width="6" height="50" rx="3" fill="#8a8fa3"/>
+    <circle cx="26" cy="25" r="11" fill="#8a8fa322" stroke="#8a8fa3"/>
+    <text x="26" y="29" text-anchor="middle" font-size="11" fill="#b9bdcb">{ }</text>
+    <text x="46" y="22" fill="#eceadf" font-size="12" font-weight="600">Format error</text>
+    <text x="46" y="38" fill="#7d859b" font-size="10">Code</text>
+  </g>
+  <g transform="translate(1012,635)">
+    <rect width="148" height="50" rx="9" fill="#2a2330" stroke="#5a3a3f"/>
+    <rect width="6" height="50" rx="3" fill="#18a957"/>
+    <circle cx="26" cy="25" r="11" fill="#18a95722" stroke="#18a957"/>
+    <text x="26" y="29" text-anchor="middle" font-size="10">▤</text>
+    <text x="46" y="22" fill="#eceadf" font-size="12" font-weight="600">Error queue</text>
+    <text x="46" y="38" fill="#7d859b" font-size="10">needs_human</text>
+  </g>
+  <g transform="translate(1300,635)">
+    <rect width="120" height="50" rx="9" fill="#2a2330" stroke="#5a3a3f"/>
+    <rect width="6" height="50" rx="3" fill="#36c5f0"/>
+    <circle cx="26" cy="25" r="11" fill="#36c5f022" stroke="#36c5f0"/>
+    <text x="26" y="29" text-anchor="middle" font-size="11">◈</text>
+    <text x="44" y="22" fill="#eceadf" font-size="11.5" font-weight="600">Slack ops</text>
+    <text x="44" y="38" fill="#7d859b" font-size="10">ping</text>
+  </g>
+</svg>

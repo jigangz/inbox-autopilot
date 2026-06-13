@@ -34,9 +34,14 @@ npm run dev
 
 Gmail plus-addressing means mail to `you+autopilot@gmail.com` lands in your normal inbox; the demo only ever reads messages addressed **to that alias**, and never marks anything as read. Use a [Gmail App Password](https://myaccount.google.com/apppasswords), not your real password.
 
-## Production shape
+## Two delivery shapes
 
-This demo compresses a pattern I build for clients: inbound channel (Gmail/Outlook/webform) → LLM triage → your systems (HubSpot, Notion, Sheets, Slack, SMS) — as an n8n/Make workflow or a small API service, with human approval on every outbound send.
+Same triage engine, shipped two ways — pick whichever fits your stack:
+
+- **This hosted app** — a Next.js service (the live demo above: real IMAP ingestion, dashboard, owner's voice drafts).
+- **[An n8n workflow →](./n8n)** — the *identical* logic as an importable n8n flow that runs inside **your** stack, on your credentials, no app to host. Gmail → AI triage → CRM · draft · Slack alert, with idempotency, retries, a human-approved draft (never auto-sent) and an error review queue. See the [canvas + runbook](./n8n).
+
+This compresses a pattern I build for clients: inbound channel (Gmail/Outlook/webform) → LLM triage → your systems (HubSpot, Notion, Sheets, Slack, SMS) — with human approval on every outbound send.
 
 **Want this on your inbox?** → zjg0907008@gmail.com
 
