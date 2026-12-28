@@ -210,7 +210,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ model: 'llama-3.3-70b-versatile', temperature: 0.2, max_tokens: 900, response_format: { type: 'json_object' }, messages: [ { role: 'system', content: $node['Normalize + run_id'].json.system_prompt }, { role: 'user', content: $node['Normalize + run_id'].json.user_content } ] }) }}",
+        "jsonBody": "={{ JSON.stringify({ model: 'openai/gpt-oss-120b', temperature: 0.2, max_tokens: 1700, reasoning_effort: 'low', response_format: { type: 'json_object' }, messages: [ { role: 'system', content: $node['Normalize + run_id'].json.system_prompt }, { role: 'user', content: $node['Normalize + run_id'].json.user_content } ] }) }}",
         "options": {}
       },
       "id": "groq-triage",

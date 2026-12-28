@@ -1,7 +1,7 @@
 import type { Category, TriageResult, Urgency } from "./types";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const MODEL = "llama-3.3-70b-versatile";
+const MODEL = "openai/gpt-oss-120b";
 const MAX_BODY_CHARS = 4000;
 
 const SYSTEM_PROMPT = `You are the email triage engine for Northshore Plumbing & Heating, a small plumbing company in North Vancouver, BC. Owner: Ray. Services: repairs, installs, drain cleaning, water heaters, emergency callouts (24/7). Typical rates: $150 service call, $120/hr labour.
@@ -105,7 +105,8 @@ ${body}
     body: JSON.stringify({
       model: MODEL,
       temperature: 0.2,
-      max_tokens: 900,
+      max_tokens: 1700, // the reasoning counts too
+      reasoning_effort: "low",
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: SYSTEM_PROMPT },

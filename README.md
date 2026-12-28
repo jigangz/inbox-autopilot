@@ -20,7 +20,7 @@ The page is two-sided on purpose: the left is what happens to the mail, the righ
 ## Stack
 
 - **Next.js** (App Router, TypeScript, Tailwind v4)
-- **Groq — Llama 3.3 70B** for triage: single JSON-schema-validated call (classify + extract + draft)
+- **Groq — GPT-OSS 120B** for triage: single JSON-schema-validated call (classify + extract + draft)
 - **IMAP live ingestion** ([imapflow](https://github.com/postalsys/imapflow) + mailparser) — polls a Gmail plus-alias, read-only
 - **Guardrails:** email bodies treated as untrusted data (prompt-injection hardened), schema clamped server-side, rate-limited, drafts are **never auto-sent** — human-in-the-loop by design
 

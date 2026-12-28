@@ -154,7 +154,7 @@ export default function Home() {
             (document Q&amp;A with citations).
           </p>
           <p className="mt-3 font-mono text-[10px] leading-relaxed text-dim/70">
-            Next.js 15 · Groq Llama 3.3 70B · schema-validated triage ·
+            Next.js 15 · GPT-OSS 120B on Groq · schema-validated triage ·
             live IMAP ingestion · prompt-injection hardened · human-in-the-loop
             drafts (never auto-sends) · Northshore Plumbing is fictional
           </p>
