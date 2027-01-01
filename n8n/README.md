@@ -58,4 +58,4 @@ A separate safety net catches any node that throws and writes it to an **error r
 
 ---
 
-The hosted-app version (live demo, real Gmail IMAP, dashboard) lives in the [parent repo](../README.md).
+The app version (real Gmail IMAP, dashboard) lives in the [parent repo](../README.md).

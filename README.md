@@ -1,8 +1,8 @@
 # Inbox Autopilot 📡
 
-**Live demo:** every incoming email classified, answered with a draft, logged to a CRM, and escalated when urgent — in seconds, before you've read it.
+**What it does:** every incoming email classified, answered with a draft, logged to a CRM, and escalated when urgent — in seconds, before you've read it.
 
-> The demo inbox is **real**. Send it an email from your own address and watch it get processed live on the page: classified, key fields extracted, a reply drafted in the owner's voice, a CRM row added, and — if it's urgent — an owner alert fired.
+> There is no hosted copy: you run it on your own computer. The inbox it reads is **real**. Connect a Gmail address, send it an email and watch the page work through it: classified, key fields extracted, a reply drafted in the owner's voice, a CRM row added, and — if it's urgent — an owner alert fired.
 
 ## What it shows
 
@@ -38,7 +38,7 @@ Gmail plus-addressing means mail to `you+autopilot@gmail.com` lands in your norm
 
 Same triage engine, shipped two ways — pick whichever fits your stack:
 
-- **This hosted app** — a Next.js service (the live demo above: real IMAP ingestion, dashboard, owner's voice drafts).
+- **This app** — a Next.js service you run yourself: real IMAP ingestion, dashboard, owner's voice drafts.
 - **[An n8n workflow →](./n8n)** — the *identical* logic as an importable n8n flow that runs inside **your** stack, on your credentials, no app to host. Gmail → AI triage → CRM · draft · Slack alert, with idempotency, retries, a human-approved draft (never auto-sent) and an error review queue. See the [canvas + runbook](./n8n).
 
 This is a demo I built on my own, not client work. The same pattern fits other setups: inbound channel (Gmail/Outlook/webform) → LLM triage → your systems (HubSpot, Notion, Sheets, Slack, SMS), with human approval on every outbound send.
@@ -47,6 +47,6 @@ This is a demo I built on my own, not client work. The same pattern fits other s
 
 ---
 
-Built by [Harry Zhou](https://github.com/jigangz) · Vancouver, BC. More live demos: [Ask Your Docs](https://github.com/jigangz/ask-your-docs) — document Q&A with citations that refuses to guess.
+Built by [Harry Zhou](https://github.com/jigangz) · Vancouver, BC. Another demo: [Ask Your Docs](https://github.com/jigangz/ask-your-docs) — document Q&A with citations that refuses to guess.
 
 *Northshore Plumbing & Heating is a fictional business invented for this demo.*
