@@ -1,6 +1,6 @@
 # Inbox Autopilot — the n8n version 🔁
 
-The [Inbox Autopilot app](../README.md) one folder up is a Next.js service I wrote by hand. **This folder is the same triage engine rebuilt as an importable n8n workflow** — for clients who already live in n8n / Make / Zapier and want the automation to run inside their stack, on their credentials, with no app to host.
+The [Inbox Autopilot app](../README.md) one folder up is a Next.js service I built with Claude Code. **This folder is the same triage engine rebuilt as an importable n8n workflow** — for clients who already live in n8n / Make / Zapier and want the automation to run inside their stack, on their credentials, with no app to host.
 
 Same brain, two bodies: a coded service *or* a no-code flow. Pick whichever fits the client.
 
