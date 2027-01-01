@@ -15,7 +15,7 @@
 | 📇 Logged | Lead row appears in the CRM table automatically; spam is silently filtered |
 | 🔔 Alerted | High-urgency real customers ping the owner (SMS/Slack — simulated in the demo) |
 
-The page is two-sided on purpose: the left is what happens to the mail, the right is **what the business owner actually receives**. That second panel is what clients are buying.
+The page is two-sided on purpose: the left is what happens to the mail, the right is **what the business owner actually receives**.
 
 ## Stack
 
@@ -41,7 +41,7 @@ Same triage engine, shipped two ways — pick whichever fits your stack:
 - **This hosted app** — a Next.js service (the live demo above: real IMAP ingestion, dashboard, owner's voice drafts).
 - **[An n8n workflow →](./n8n)** — the *identical* logic as an importable n8n flow that runs inside **your** stack, on your credentials, no app to host. Gmail → AI triage → CRM · draft · Slack alert, with idempotency, retries, a human-approved draft (never auto-sent) and an error review queue. See the [canvas + runbook](./n8n).
 
-This compresses a pattern I build for clients: inbound channel (Gmail/Outlook/webform) → LLM triage → your systems (HubSpot, Notion, Sheets, Slack, SMS) — with human approval on every outbound send.
+This is a demo I built on my own, not client work. The same pattern fits other setups: inbound channel (Gmail/Outlook/webform) → LLM triage → your systems (HubSpot, Notion, Sheets, Slack, SMS), with human approval on every outbound send.
 
 **Want this on your inbox?** → zjg0907008@gmail.com
 
